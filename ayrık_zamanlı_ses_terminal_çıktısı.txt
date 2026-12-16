@@ -1,0 +1,21 @@
+ekrem-doyran@ekrem-doyran:~/Desktop$ /usr/bin/python3 /home/ekrem-doyran/Desktop/ayrık_zamanlı_ses.py
+/home/ekrem-doyran/Desktop/ayrık_zamanlı_ses.py:31: WavFileWarning: Chunk (non-data) not understood, skipping it.
+  fs, x = wavfile.read("ses.wav")
+Teşhis: ortalama (DC) = -0.000, |x|>0.98 olan örnek oranı = 0.0%
+fs=16000 Hz, N=4000 örnek (0.25 sn), toplam 8.0 sn
+Kutup yarıçapı |a|^(1/N): a=0.6 -> 0.999872, a=1.1 -> 1.000024
+Maks. genlik: temiz=1.00, a=0.6 -> 1.05, a=1.1 -> 27.09
+
+--- H(z) türetimi ---
+1) Fark denklemi:  y[n] = x[n] + a*y[n-N]
+2) Z-dönüşümü (gecikme: y[n-N] -> z^-N * Y(z)):  Y = X + a*z^-N * Y
+3) Y'yi topla:     Y * (1 - a*z^-N) = X
+4) H(z) = Y/X = 1 / (1 - a*z^-N) = z^N / (z^N - a)
+5) Kutuplar: z^N = a  ->  |z| = |a|^(1/N)   Sıfırlar: z = 0 (N katlı)
+6) Kararlılık: tüm kutuplar birim çemberin içinde  <=>  |a| < 1
+Sympy ile çözüm: H(z) = -z**N/(a - z**N)
+Elle türetilenle aynı mı? True
+N=4 için kutuplar (z^4 = a): [-a**(1/4), a**(1/4), -I*a**(1/4), I*a**(1/4)]
+---------------------
+
+

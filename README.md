@@ -80,7 +80,7 @@ pip install -r requirements.txt
 python3 ayrik_zamanli_ses.py
 ```
 
-Ubuntu'da `pip` "externally-managed-environment" hatası verirse:
+! linux/Ubuntu'da `pip` "externally-managed-environment" hatası verirse:
 
 ```bash
 sudo apt install python3-numpy python3-scipy python3-matplotlib python3-sounddevice python3-sympy libportaudio2 python3-tk
@@ -112,3 +112,5 @@ ffmpeg -i kayit.m4a -ac 1 -ar 16000 -t 2 ses.wav
 ## Kullanılan araçlar
 
 Python, NumPy, SciPy, Matplotlib, SymPy, sounddevice.
+
+Python ücretsiz ve açık kaynaktır, lisans gerektirmez; bu sebeple MATLAB yerine Python ile yapılabildi.
